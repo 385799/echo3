@@ -1,0 +1,44 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三张回声 · 第2张</title>
+<style>
+  body { background:#000; color:#fff; font-family:monospace; padding:40px 20px; text-align:center; }
+  img { width:280px; margin:20px 0; }
+  input { padding:12px; font-size:18px; background:#111; color:#fff; border:1px solid #333; width:200px; text-align:center; }
+  button { padding:12px 24px; font-size:16px; margin:8px; }
+  #hint { color:#333; margin-top:60px; font-size:12px; }
+  #piece { display:none; font-size:40px; color:#0f0; margin:20px 0; }
+  #next { display:none; margin-top:20px; }
+</style>
+</head>
+<body>
+  <p>第 2 张卡牌</p>
+  <img src="echo.jpg">
+  <input id="answer" placeholder="输入">
+  <button onclick="check()">提交</button>
+  <p id="hint">contrast</p>
+
+  <div id="piece">29</div>
+  <div id="next">
+    <button onclick="location.href='layer3.html'">前往第 3 张卡牌</button>
+  </div>
+
+<script>
+function check() {
+  const v = document.getElementById('answer').value.trim();
+  if (v === '三') {
+    document.getElementById('piece').style.display = 'block';
+    document.getElementById('next').style.display = 'block';
+    document.getElementById('hint').textContent = '记住这个数字。';
+  } else {
+    document.getElementById('hint').textContent = '不对。把手机亮度调高，或者调一下对比度。';
+  }
+}
+</script>
+</body>
+</html>
+```
